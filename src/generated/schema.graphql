@@ -1,0 +1,22 @@
+schema @link(url: "https://specs.apollo.dev/federation/v2.9", import: ["@key"]) {
+  query: Query
+}
+
+directive @external on FIELD_DEFINITION
+
+directive @requires(fields: _FieldSet!) on FIELD_DEFINITION
+
+directive @provides(fields: _FieldSet!) on FIELD_DEFINITION
+
+directive @key(fields: _FieldSet!) on OBJECT | INTERFACE
+
+type Query {
+  me: User
+}
+
+type User @key(fields: "id") {
+  id: ID!
+  username: String
+}
+
+scalar _FieldSet
